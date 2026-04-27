@@ -1,9 +1,7 @@
-import Viewer from "./componets/Viewer.tsx";
+import {AppRoutes} from "./routing/router.tsx";
 
-export default function App() {
-    return (
-        <div style={{width: "100vw", height: "100vh"}}>
-            <Viewer/>
-        </div>
-    );
+function App() {
+    return <AppRoutes/>;
 }
+
+export default App;
