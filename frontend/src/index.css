@@ -1,0 +1,116 @@
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(248, 250, 252, 1), rgba(226, 232, 240, 1));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.viewer-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.viewer-loader-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(226, 232, 240, 0.94), rgba(241, 245, 249, 0.88));
+  backdrop-filter: blur(10px);
+}
+
+.viewer-loader-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 420px);
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+}
+
+.viewer-loader-ring {
+  --progress: 0%;
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    conic-gradient(#1d4ed8 var(--progress), rgba(148, 163, 184, 0.18) 0);
+  animation: viewer-loader-spin 1.6s ease-in-out infinite alternate;
+}
+
+.viewer-loader-ring-core {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.viewer-loader-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #0f172a;
+}
+
+.viewer-loader-copy strong {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.viewer-loader-copy span:last-child {
+  color: #475569;
+  font-size: 14px;
+}
+
+.viewer-loader-eyebrow {
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@keyframes viewer-loader-spin {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .viewer-loader-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
